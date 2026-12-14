@@ -1,0 +1,63 @@
+
+== c19138c Remove the duplicate speed settings from config
+  baseline ok 4.5s | undo EVERYTHING -> tests still pass
+  UNNOTICED      game/config.py:71-70  (pure deletion)
+  docs-only      game/config.py:79-79  # Simulation speed in generations per second
+
+== 62195ad Run the sandbox at the speed it shows
+  baseline ok 4.7s | undo EVERYTHING -> tests still pass
+  UNNOTICED      game/screens/sandbox.py:391-398  # Carry over the leftover time so the real speed matches
+
+== c09fab8 Make sandbox Clear Cells pause and restart the generation count
+  baseline ok 4.4s | undo EVERYTHING -> tests still pass
+  UNNOTICED      game/screens/sandbox.py:186-198  def clear_cells() -> None:
+  UNNOTICED      game/screens/sandbox.py:248-248  clear_cells()
+  UNNOTICED      game/screens/sandbox.py:368-368  clear_cells()
+
+== 78b63f5 Make sandbox Reset bring back the starting pattern
+  baseline ok 5.2s | undo EVERYTHING -> tests still pass
+  UNNOTICED      game/screens/sandbox.py:53-55  # The pattern as it was at generation 0, so RESET can bring it back.
+  UNNOTICED      game/screens/sandbox.py:136-140  nonlocal live_cells, generation, start_cells
+  UNNOTICED      game/screens/sandbox.py:165-185  def reset_to_start() -> None:
+  UNNOTICED      game/screens/sandbox.py:232-232  reset_to_start()
+  docs-only      game/screens/sandbox.py:337-337  # RESET: back to the generation 0 pattern.
+  UNNOTICED      game/screens/sandbox.py:341-341  reset_to_start()
+
+== 70b1ff1 Let the level menu fit up to 14 levels
+  baseline ok 4.4s | undo EVERYTHING -> tests fail
+  noticed        game/interface/menu.py:3-4  import math
+  noticed        game/interface/menu.py:12-21  CARD_HEIGHT = 150
+  noticed        game/interface/menu.py:27-39  """Screen rectangles of the level cards, in level order.
+  noticed        game/interface/menu.py:44-49  row, col = divmod(index, per_row)
+  UNNOTICED      game/interface/menu.py:138-138  _wrap(level.title.upper(), title_font, rect.width - 16)[:2]
+
+== de3542e Reuse the result panel's dark overlay instead of rebuilding it
+  baseline ok 4.4s | undo EVERYTHING -> tests still pass
+  noticed        game/interface/level_hud.py:3-4  from functools import lru_cache
+  UNNOTICED      game/interface/level_hud.py:113-120  @lru_cache(maxsize=4)
+  UNNOTICED      game/interface/level_hud.py:131-131  surface.blit(_shade(surface.get_size()), (0, 0))
+
+== ea40b67 Count menu stars only for current campaign levels
+  baseline ok 1.5s | undo EVERYTHING -> tests fail
+  noticed        game/campaign/progress.py:36-38  def total_stars(self, levels: Sequence[Level]) -> int:
+  UNNOTICED      game/interface/menu.py:87-87  f"CAMPAIGN  ·  {progress.total_stars(levels)} / {len(levels) * 3} STAR
+
+== c470af2 Keep valid save entries and write the save file safely
+  baseline ok 1.4s | undo EVERYTHING -> tests fail
+  noticed        game/campaign/progress.py:4-4  import os
+  noticed        game/campaign/progress.py:40-46  """Write progress so a crash mid-save never leaves a broken file.
+  noticed        game/campaign/progress.py:50-50  os.replace(temporary, path)
+  noticed        game/campaign/progress.py:54-77  """Load saved progress.
+
+== 1b71719 Explain why a Stabilise attempt failed
+  baseline ok 1.4s | undo EVERYTHING -> tests fail
+  noticed        game/screens/level.py:46-58  history = result.history
+
+== 3cb9174 Keep a winning run's stars when leaving during playback
+  baseline ok 3.9s | undo EVERYTHING -> tests still pass
+  UNNOTICED      game/screens/level.py:135-140  def save_result() -> None:
+  UNNOTICED      game/screens/level.py:146-157  def finish() -> None:
+  UNNOTICED      game/screens/level.py:208-208  return leave("menu")
+  UNNOTICED      game/screens/level.py:236-236  return leave("quit")
+
+TOTAL {'UNNOTICED': 18, 'docs-only': 2, 'noticed': 11} runs 49 wall 157s
