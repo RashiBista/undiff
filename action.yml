@@ -1,0 +1,56 @@
+name: Undiff
+description: See which parts of a pull request your tests would not miss.
+author: Rashi Bista
+branding:
+  icon: check-square
+  color: orange
+
+inputs:
+  test:
+    description: Command that runs your tests. Detected when empty.
+    required: false
+    default: ""
+  strict:
+    description: Fail the step when any piece is unnoticed, or when Undiff can't judge the change.
+    required: false
+    default: "false"
+  base:
+    description: Commit or branch to compare against. Defaults to the pull request's base commit.
+    required: false
+    default: ""
+  args:
+    description: Extra arguments for undiff, for example "--jobs 2 --max-runs 50".
+    required: false
+    default: ""
+  python:
+    description: Python command used to install and run undiff.
+    required: false
+    default: python
+
+runs:
+  using: composite
+  steps:
+    - name: Install undiff
+      shell: bash
+      env:
+        UNDIFF_PY: ${{ inputs.python }}
+        UNDIFF_SRC: ${{ github.action_path }}
+      run: '"$UNDIFF_PY" -m pip install --quiet "$UNDIFF_SRC"'
+
+    - name: Run undiff
+      shell: bash
+      env:
+        UNDIFF_PY: ${{ inputs.python }}
+        UNDIFF_TEST: ${{ inputs.test }}
+        UNDIFF_STRICT: ${{ inputs.strict }}
+        UNDIFF_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        UNDIFF_ARGS: ${{ inputs.args }}
+      run: bash "${{ github.action_path }}/action/run.sh"
+
+    - name: Upload the HTML report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: undiff-report
+        path: undiff-report.html
+        if-no-files-found: ignore
