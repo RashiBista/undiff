@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "undiff"
-version = "0.1.0"
+version = "0.1.1"
 description = "See which lines of a change your tests would never miss."
 readme = "README.md"
 requires-python = ">=3.11"
