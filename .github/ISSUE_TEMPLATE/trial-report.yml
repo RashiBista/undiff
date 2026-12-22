@@ -1,0 +1,49 @@
+name: Trial report
+description: Tried Undiff on your own code? Tell us how it went.
+title: "Trial report: "
+labels: ["trial"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for trying Undiff. Short answers are fine. Please don't paste private code.
+  - type: input
+    id: project
+    attributes:
+      label: What kind of project did you run it on?
+      placeholder: e.g. Python web API, pytest, test run about 40 s
+    validations:
+      required: true
+  - type: input
+    id: install
+    attributes:
+      label: How long from install to your first result?
+      placeholder: e.g. 3 minutes
+  - type: textarea
+    id: useful
+    attributes:
+      label: Did it find anything useful? What?
+  - type: textarea
+    id: confusing
+    attributes:
+      label: What confused you, or was wrong?
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you run it again on your own changes?
+      options:
+        - "Yes, regularly"
+        - "Sometimes"
+        - "Probably not"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, or what would change your answer?
+  - type: input
+    id: setup
+    attributes:
+      label: Undiff version, operating system and Python version
+      placeholder: undiff --version; e.g. 0.1.1, macOS 15, Python 3.12
