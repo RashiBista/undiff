@@ -35,7 +35,7 @@ def test_pytest_via_pyproject_and_quoting(tmp_path):
     touch(project, "pyproject.toml", "[tool.pytest.ini_options]\n")
     touch(project, ".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
     command = detect_test_command(project)
-    assert command.startswith('"') and "my project" in command
+    assert command.startswith('"' if os.name == "nt" else "'") and "my project" in command
 
 
 def test_node_runners(tmp_path):

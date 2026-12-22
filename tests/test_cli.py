@@ -14,7 +14,7 @@ SRC = str(Path(__file__).resolve().parents[1] / "src")
 
 
 def undiff(repo, *args, tmp):
-    env = dict(os.environ, PYTHONPATH=SRC, UNDIFF_TMPDIR=str(tmp), NO_COLOR="1", TEMP=str(tmp), TMP=str(tmp))
+    env = dict(os.environ, PYTHONPATH=SRC, UNDIFF_TMPDIR=str(tmp), NO_COLOR="1", TEMP=str(tmp), TMP=str(tmp), TMPDIR=str(tmp))
     return subprocess.run([PY, "-m", "undiff", *args], cwd=repo, env=env, capture_output=True, text=True,
                           encoding="utf-8")
 
