@@ -1,4 +1,4 @@
-name: Undiff
+name: Undiff Check
 description: See which parts of a pull request your tests would not miss.
 author: Rashi Bista
 branding:
